@@ -220,10 +220,10 @@ do
   vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
   -- TIP: Disable arrow keys in normal mode
-  -- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
-  -- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
-  -- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
-  -- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
+  vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
+  vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
+  vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
+  vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
 
   -- Keybinds to make split navigation easier.
   --  Use CTRL+<hjkl> to switch between windows
@@ -233,6 +233,19 @@ do
   vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
   vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
   vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+
+  -- Select all
+  vim.keymap.set('n', '<C-a>', 'ggVG', { desc = 'Select all' })
+  vim.keymap.set('i', '<C-a>', '<Esc>ggVG', { desc = 'Select all' })
+  vim.keymap.set('v', '<C-a>', '<Esc>ggVG', { desc = 'Select all' })
+
+  -- Copy (visual mode only, since there's nothing selected otherwise)
+  vim.keymap.set('v', '<C-c>', '"+y', { desc = 'Copy to system clipboard' })
+
+  -- Paste
+  vim.keymap.set('n', '<C-v>', '"+p', { desc = 'Paste from system clipboard' })
+  vim.keymap.set('v', '<C-v>', '"+p', { desc = 'Paste over selection' })
+  vim.keymap.set({ 'i', 'c' }, '<C-v>', '<C-r>+', { desc = 'Paste from system clipboard' })
 
   -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
   -- vim.keymap.set("n", "<C-S-h>", "<C-w>H", { desc = "Move window to the left" })
@@ -250,6 +263,15 @@ do
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
     callback = function() vim.hl.on_yank() end,
+  })
+  vim.api.nvim_create_autocmd('FileType', {
+    pattern = { 'python', 'cs', 'c', 'cpp' },
+    callback = function()
+      vim.bo.tabstop = 4
+      vim.bo.shiftwidth = 4
+      vim.bo.softtabstop = 4
+      vim.bo.expandtab = true
+    end,
   })
 end
 
@@ -733,16 +755,21 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    -- clangd = {},
-    -- gopls = {},
-    -- pyright = {},
+    clangd = {
+      cmd = {
+        'clangd',
+        '--query-driver=/opt/homebrew/bin/gcc-*,/opt/homebrew/bin/g++-*,/usr/local/bin/gcc-*,/usr/local/bin/g++-*',
+      },
+    },
+    gopls = {},
+    pyright = {},
+    rust_analyzer = {},
     -- tsc = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:
     --    https://github.com/mrcjkb/rustaceanvim
     --
     -- But for many setups, the LSP (`rust_analyzer`) will work just fine
-    -- rust_analyzer = {},
 
     stylua = {}, -- Used to format Lua code
 
