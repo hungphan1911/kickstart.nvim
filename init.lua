@@ -1006,7 +1006,7 @@ do
   vim.api.nvim_create_autocmd('FileType', {
     callback = function(args)
       local buf, filetype = args.buf, args.match
-
+      if filetype == 'tex' then return end
       local language = vim.treesitter.language.get_lang(filetype)
       if not language then return end
 
@@ -1045,7 +1045,7 @@ do
   -- require 'kickstart.plugins.lint'
   -- require 'kickstart.plugins.autopairs'
   require 'kickstart.plugins.neo-tree'
-
+  require 'custom.plugins.latex'
   -- NOTE: You can add your own plugins, configuration, etc. in `lua/custom/plugins/*.lua`.
   --
   -- For independent modules, uncomment the convenience loader:
