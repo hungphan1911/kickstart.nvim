@@ -12,6 +12,25 @@ A starting point for Neovim that is:
 
 ## Installation
 
+### Installing Jupyter kernel
+```
+uv venv ~/.virtualenvs/neovim
+uv pip install --python ~/.virtualenvs/neovim/bin/python pynvim jupyter_client ipykernel
+~/.virtualenvs/neovim/bin/python -m ipykernel install --user --name neovim
+```
+
+Example setup for `uv`:
+```
+uv init demo
+cd demo
+uv add scikit-learn
+uv add --dev ipykernel
+uv run python -m ipykernel install --user --name demo
+nvim demo.py
+```
+
+Also make sure to do this: `:UpdateRemotePlugins`
+
 ### Install Neovim
 
 Kickstart.nvim targets *only* the latest
